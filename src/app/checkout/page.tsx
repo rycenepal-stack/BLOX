@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import { useCart } from '../context/CartContext';
-import { mainGames, rs } from '../shop/shop-data';
+import { catalog, rs } from '../shop/shop-data';
 import '../cart/cart.css';
 import './checkout.css';
 
@@ -16,19 +16,19 @@ export default function CheckoutPage() {
     return (
       <div className="wrap order">
         <h1>Nothing to check out</h1>
-        <Link href="/" className="block-btn">Pick a game</Link>
+        <Link href="/" className="btn">Browse games</Link>
       </div>
     );
   }
 
-  // One account field per game in the cart. Blox Fruits and other children use Roblox's.
-  const accounts = mainGames.filter((g) => items.some((l) => (l.game.parent ?? l.game.slug) === g.slug));
+  // One account field per game in the cart. Blox Fruits uses Roblox's.
+  const accounts = catalog.filter((g) => items.some((l) => l.trail[0] === g));
   const fields = [{ key: 'name', label: 'Your name' }, ...accounts.map((g) => ({ key: g.slug, label: g.idLabel ?? g.name }))];
 
   // No backend yet: the customer sends this message to an admin.
   const message = [
     ...fields.map((f) => `${f.label}: ${form[f.key] ?? ''}`),
-    ...items.map((l) => `${l.qty} x ${l.name} (${l.game.name}, ${l.section}): ${rs(l.price * l.qty)}`),
+    ...items.map((l) => `${l.qty} x ${l.name} (${l.trail.slice(-2).map((n) => n.name).join(', ')}): ${rs(l.price * l.qty)}`),
     `Total: ${rs(subtotal)}`,
   ].join('\n');
 
@@ -52,11 +52,11 @@ export default function CheckoutPage() {
         </label>
       ))}
       <pre>{message}</pre>
-      <button type="submit" className="block-btn">{status === 'copied' ? 'Copied' : 'Copy order message'}</button>
-      <p role="status" className="soft">
+      <button type="submit" className="btn">{status === 'copied' ? 'Copied' : 'Copy order message'}</button>
+      <p role="status" className="muted">
         {status === 'failed'
           ? 'Your browser blocked copying. Select the message above and copy it.'
-          : 'Send it to an admin and wait for a stock check before you pay. We never ask for your password.'}
+          : 'Send it to us and wait for a stock check before you pay. We never ask for your password.'}
       </p>
     </form>
   );

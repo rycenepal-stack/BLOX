@@ -1,27 +1,26 @@
 import type { Metadata } from 'next';
-import { Dela_Gothic_One, Onest } from 'next/font/google';
+import { Schibsted_Grotesk } from 'next/font/google';
 import './globals.css';
 import TopBar from './components/TopBar';
-import CartBar from './components/CartBar';
 import { CartProvider } from './context/CartContext';
 
-const display = Dela_Gothic_One({ weight: '400', subsets: ['latin'], variable: '--font-display' });
-const body = Onest({ subsets: ['latin'], variable: '--font-body' });
+const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: 'BLOX: game top-ups in Nepal',
+  title: { default: 'Akuno: game top-ups in Nepal', template: '%s | Akuno' },
   description: 'Robux, Blox Fruits, PUBG Mobile, Mobile Legends and Free Fire top-ups in NPR.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={sans.variable}>
       <body>
         <CartProvider>
           <TopBar />
           <main>{children}</main>
-          <footer className="footer">BLOX is an independent shop, not affiliated with any game or publisher listed here.</footer>
-          <CartBar />
+          <footer className="footer">
+            <p className="wrap">Akuno is an independent shop, not affiliated with the games or publishers listed here.</p>
+          </footer>
         </CartProvider>
       </body>
     </html>

@@ -1,0 +1,32 @@
+.node-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.node-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.node-card { position: relative; display: flex; min-height: 220px; overflow: hidden; border-radius: 14px; background: var(--surface); transition: background .2s; }
+.node-card:hover { background: var(--raised); }
+.node-card-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; width: 56%; padding: 24px; }
+.node-card h3 { font-size: 24px; }
+.node-card-from { margin-top: auto; padding-top: 16px; font-weight: 600; }
+.node-card img { position: absolute; right: 24px; bottom: 24px; height: calc(100% - 48px); max-height: 180px; width: auto; max-width: none; transition: transform .35s ease-out; }
+.node-card:hover img { transform: scale(1.05); }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 28px 16px; }
+.product-grid a { display: grid; }
+.product-art { display: block; padding: 14%; margin-bottom: 12px; border-radius: 12px; background: var(--surface); transition: background .2s; }
+.product-grid a:hover .product-art { background: var(--raised); }
+.product-art img { width: 100%; aspect-ratio: 1; }
+.product-name { font-weight: 600; }
+.product-grid .price { font-weight: 400; color: var(--muted); }
+.product-grid [data-off] img { opacity: .35; filter: saturate(.3); }
+
+.product-rows { border-top: 1px solid var(--line); }
+.product-rows li { display: flex; align-items: center; gap: 24px; min-height: 68px; border-bottom: 1px solid var(--line); }
+.product-rows a { flex: 1; padding: 20px 0; font-size: 18px; font-weight: 600; }
+.product-rows a:hover { color: var(--accent-text); }
+
+@media (max-width: 760px) {
+  .node-grid { grid-template-columns: 1fr; }
+  .node-card { min-height: 176px; }
+  .node-card img { height: 112px; right: 18px; bottom: 32px; }
+  .node-card-text { padding: 20px; }
+  .product-grid { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .product-rows li { gap: 16px; }
+}

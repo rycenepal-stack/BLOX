@@ -1,9 +1,9 @@
-# BLOX
+# Akuno
 
 Frontend only (Next.js, React, TypeScript). No backend yet.
 
     npm install
     npm run dev
 
-Games, sections and prices: `src/app/shop/shop-data.ts`. Game colours: `src/app/theme.css`.
-Selling prices only, never cost prices. A product without `price` shows "Price soon".
+Games, categories, items and prices: `src/app/shop/shop-data.ts`. Colours: `src/app/theme.css`. Pictures: `public/art`.
+Selling prices only, never cost prices. A product without `price` shows "Price coming soon".

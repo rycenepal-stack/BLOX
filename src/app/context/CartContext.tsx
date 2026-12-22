@@ -1,20 +1,20 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { allProducts } from '../shop/shop-data';
+import { listings } from '../shop/shop-data';
 
-export type CartLine = (typeof allProducts)[number] & { price: number; qty: number };
+export type CartLine = (typeof listings)[number] & { price: number; qty: number };
 
 type CartContextType = {
   items: CartLine[];
   setQty: (id: string, qty: number) => void;
-  addItem: (id: string) => void;
+  addItem: (id: string, qty?: number) => void;
   totalCount: number;
   subtotal: number;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
-const STORAGE_KEY = 'blox-cart';
+const STORAGE_KEY = 'akuno-cart';
 
 export function CartProvider({ children }: { children: ReactNode }) {
   // Only id -> qty is stored, so names and prices always come from shop-data.
@@ -37,9 +37,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [qtys, hydrated]);
 
   const setQty = (id: string, qty: number) => setQtys((prev) => ({ ...prev, [id]: Math.max(0, qty) }));
-  const addItem = (id: string) => setQtys((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  const addItem = (id: string, qty = 1) => setQtys((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + qty }));
 
-  const items = allProducts.flatMap((p) =>
+  const items = listings.flatMap((p) =>
     p.price && !p.soldOut && qtys[p.id] > 0 ? [{ ...p, price: p.price, qty: qtys[p.id] }] : []
   );
   const totalCount = items.reduce((sum, l) => sum + l.qty, 0);

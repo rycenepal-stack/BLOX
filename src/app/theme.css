@@ -1,14 +1,10 @@
 :root {
-  --ink: #17123a;
-  --ink-soft: #5d5880;
-  --paper: #f1effb;
-  --white: #fff;
-  --line: #d9d5ee;
+  --bg: #0d0b12;
+  --surface: #16131e;
+  --raised: #201c2b;
+  --line: #2a2538;
+  --text: #f2eff8;
+  --muted: #a29bb3;
+  --accent: #8f63ff;
+  --accent-text: #b79bff;
 }
-
-/* Each game owns a colour: --c face, --d shaded side, --t pale tint, --on text on --c */
-[data-theme='roblox'] { --c: #ff5b45; --d: #c22f1f; --t: #ffe3de; --on: #17123a; }
-[data-theme='pubg']   { --c: #ffc42e; --d: #cc8b00; --t: #fff0c7; --on: #17123a; }
-[data-theme='mlbb']   { --c: #5546ff; --d: #2f22b8; --t: #e2dfff; --on: #ffffff; }
-[data-theme='ff']     { --c: #ff8ed0; --d: #d14f9b; --t: #ffe2f3; --on: #17123a; }
-[data-theme='fruits'] { --c: #19c9b8; --d: #0b8a7f; --t: #d0f5f1; --on: #17123a; }
