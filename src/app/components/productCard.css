@@ -1,3 +1,0 @@
-.product-card { display: flex; flex-direction: column; gap: 8px; }
-.product-card-price { color: var(--accent-light); font-size: 18px; font-weight: 700; }
-.product-card .btn { margin-top: auto; }

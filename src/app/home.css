@@ -1,3 +1,30 @@
-.hero { text-align: center; padding: 40px 0; }
-.hero h1 { font-size: clamp(28px, 6vw, 44px); margin: 0 0 8px; }
-.home-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.home-intro { padding-block: 36px 28px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 40px; }
+.home-intro h1 { font-size: clamp(36px, 6vw, 64px); }
+.home-intro p { max-width: 34ch; }
+
+.picker { display: grid; grid-template-columns: repeat(4, 1fr); }
+.picker-game { display: flex; flex-direction: column; align-items: center; padding: clamp(24px, 4vw, 56px) 16px 28px; background: var(--c); color: var(--on); text-align: center; font-weight: 600; }
+.picker-game:focus-visible { outline-offset: -6px; }
+.picker-name { font: 400 clamp(19px, 2.1vw, 28px)/1.1 var(--font-display); margin-bottom: 4px; }
+.letter { width: min(100%, 230px); margin-bottom: 26px; overflow: visible; }
+.cube-face { fill: #fff; }
+.cube circle.cube-face { stroke: var(--t); stroke-width: .5; }
+.cube-side { fill: var(--d); }
+.cube-stud { fill: var(--d); opacity: .45; }
+.cube { animation: drop .5s cubic-bezier(.3, 1.3, .6, 1) backwards; animation-delay: calc(var(--i) * 28ms); transition: transform .2s; transition-delay: calc(var(--i) * 8ms); }
+.picker-game:hover .cube { transform: translateY(-3px); }
+@keyframes drop { from { transform: translateY(-70px); opacity: 0; } }
+
+.home-fruits, .home-steps { padding-top: 64px; }
+.home-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.home-head h2, .home-steps h2 { font-size: clamp(24px, 3.4vw, 34px); }
+.home-steps ol { list-style: none; counter-reset: s; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+.home-steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; color: var(--ink-soft); }
+.home-steps li b { color: var(--ink); }
+.home-steps li::before { content: counter(s); grid-row: span 2; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 9px; background: var(--ink); box-shadow: 0 5px 0 #000; color: #fff; font: 22px var(--font-display); }
+
+@media (max-width: 720px) {
+  .home-intro { padding-block: 24px 20px; }
+  .picker { grid-template-columns: 1fr 1fr; }
+  .letter { width: 104px; margin-bottom: 16px; }
+}

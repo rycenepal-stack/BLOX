@@ -1,31 +1,37 @@
 'use client';
 
 import Link from 'next/link';
+import { QtyStepper } from '../components/ProductItem';
 import { useCart } from '../context/CartContext';
-import { categories } from '../shop/shop-data';
+import { rs } from '../shop/shop-data';
 import './cart.css';
 
 export default function CartPage() {
-  const { items, setQty, subtotal } = useCart();
+  const { items, subtotal } = useCart();
 
   if (items.length === 0) {
-    return <p>Your cart is empty. <Link href="/shop">Continue shopping →</Link></p>;
+    return (
+      <div className="wrap order">
+        <h1>Your cart is empty</h1>
+        <Link href="/" className="block-btn">Pick a game</Link>
+      </div>
+    );
   }
 
   return (
-    <>
+    <div className="wrap order">
       <h1>Your cart</h1>
-      {items.map((l) => (
-        <div key={l.id} className="card cart-line">
-          <span className="cart-name">{l.name}<br /><small className="muted">{categories.find((c) => c.id === l.category)?.label}</small></span>
-          <button type="button" className="btn btn-ghost" aria-label={`Decrease ${l.name}`} onClick={() => setQty(l.id, l.qty - 1)}>−</button>
-          <span>{l.qty}</span>
-          <button type="button" className="btn btn-ghost" aria-label={`Increase ${l.name}`} onClick={() => setQty(l.id, l.qty + 1)}>+</button>
-          <strong>Rs. {(l.price * l.qty).toLocaleString('en-IN')}</strong>
-        </div>
-      ))}
-      <p><strong>Total: Rs. {subtotal.toLocaleString('en-IN')}</strong></p>
-      <Link href="/checkout" className="btn">Checkout</Link>
-    </>
+      <ul className="order-lines">
+        {items.map((l) => (
+          <li key={l.id} data-theme={l.game.theme}>
+            <span className="order-name"><b>{l.name}</b><small className="soft">{l.game.name}, {l.section}</small></span>
+            <QtyStepper id={l.id} name={l.name} />
+            <strong>{rs(l.price * l.qty)}</strong>
+          </li>
+        ))}
+      </ul>
+      <p className="order-total">Total <span>{rs(subtotal)}</span></p>
+      <Link href="/checkout" className="block-btn">Go to checkout</Link>
+    </div>
   );
 }

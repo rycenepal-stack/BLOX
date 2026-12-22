@@ -1,9 +1,9 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { products, Product } from '../shop/shop-data';
+import { allProducts } from '../shop/shop-data';
 
-export type CartLine = Product & { qty: number };
+export type CartLine = (typeof allProducts)[number] & { price: number; qty: number };
 
 type CartContextType = {
   items: CartLine[];
@@ -39,9 +39,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const setQty = (id: string, qty: number) => setQtys((prev) => ({ ...prev, [id]: Math.max(0, qty) }));
   const addItem = (id: string) => setQtys((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
 
-  const items = products
-    .filter((p) => !p.soldOut && qtys[p.id] > 0)
-    .map((p) => ({ ...p, qty: qtys[p.id] }));
+  const items = allProducts.flatMap((p) =>
+    p.price && !p.soldOut && qtys[p.id] > 0 ? [{ ...p, price: p.price, qty: qtys[p.id] }] : []
+  );
   const totalCount = items.reduce((sum, l) => sum + l.qty, 0);
   const subtotal = items.reduce((sum, l) => sum + l.price * l.qty, 0);
 
