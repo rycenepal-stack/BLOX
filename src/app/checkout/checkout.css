@@ -1,0 +1,4 @@
+.checkout { max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
+.checkout label { display: flex; flex-direction: column; gap: 4px; }
+.checkout input { padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary); }
+.checkout pre { white-space: pre-wrap; margin: 0; font: inherit; }

@@ -1,0 +1,2 @@
+.cart-line { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.cart-name { flex: 1; }

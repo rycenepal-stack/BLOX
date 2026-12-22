@@ -1,0 +1,3 @@
+.topbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); }
+.topbar-logo { font-weight: 800; letter-spacing: .12em; color: var(--accent-light); }
+.topbar nav { display: flex; gap: 18px; }
