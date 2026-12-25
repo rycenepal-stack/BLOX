@@ -1,0 +1,35 @@
+---
+import Art from './Art.astro';
+import { BuyBox } from './CartControls.tsx';
+import Crumbs from './Crumbs.astro';
+import Products from './Products.astro';
+import { listingsUnder, rs, type Listing } from '../data/shop-data.ts';
+
+interface Props { item: Listing }
+const { item } = Astro.props;
+const category = item.trail.at(-1)!;
+const more = listingsUnder(item.trail).filter((l) => l.group === item.group && l.id !== item.id).slice(0, 6);
+---
+<div class="wrap">
+  <Crumbs trail={item.trail} />
+  <div class="item">
+    <div class="item-art"><Art name={item.art ?? category.art} /></div>
+    <div class="item-info">
+      <h1>{item.name}</h1>
+      <p class="item-price">{item.price ? rs(item.price) : 'Price coming soon'}</p>
+      {item.soldOut ? <p class="note">Out of stock right now.</p> : item.price ? <BuyBox client:load id={item.id} name={item.name} /> : null}
+      <dl>
+        <dt>Type</dt><dd>{item.group ? `${item.group}, ` : ''}{category.name}</dd>
+        <dt>Game</dt><dd>{(item.trail.at(-2) ?? category).name}</dd>
+        <dt>We need</dt><dd>Your {item.trail[0].idLabel}</dd>
+        <dt>Payment</dt><dd>eSewa, after we confirm stock</dd>
+      </dl>
+    </div>
+  </div>
+  {more.length > 0 && (
+    <section class="group">
+      <h2>More {item.group ? item.group.toLowerCase() + ' fruits' : category.name.toLowerCase()}</h2>
+      <Products items={more} />
+    </section>
+  )}
+</div>

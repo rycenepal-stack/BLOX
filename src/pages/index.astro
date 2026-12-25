@@ -1,0 +1,31 @@
+---
+// Layout first: page styles must load after the global ones.
+import Layout from '../layouts/Layout.astro';
+import '../styles/home.css';
+import NodeCard from '../components/NodeCard.astro';
+import Products from '../components/Products.astro';
+import { catalog, listings } from '../data/shop-data.ts';
+
+const fruits = '/roblox/blox-fruits/permanent-fruits';
+const popular = listings.filter((l) => l.href.startsWith(fruits)).slice(0, 6);
+---
+<Layout>
+  <div class="wrap home">
+    <h1>Game top-ups, priced in rupees</h1>
+    <div class="node-grid home-games">{catalog.map((g) => <NodeCard trail={[g]} />)}</div>
+
+    <section>
+      <div class="section-head">
+        <h2>Permanent Blox Fruits</h2>
+        <a href={fruits}>See all</a>
+      </div>
+      <Products items={popular} />
+    </section>
+
+    <section class="home-how">
+      <h2>Ordering</h2>
+      <p>Add what you want and place your order. You get an order number.</p>
+      <p>We check stock and message you. Only then do you pay, by eSewa.</p>
+    </section>
+  </div>
+</Layout>

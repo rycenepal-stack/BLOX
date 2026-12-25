@@ -1,0 +1,18 @@
+---
+import '../styles/cards.css';
+import Art from './Art.astro';
+import { hrefOf, isOpen, listingsUnder, rs, type Node } from '../data/shop-data.ts';
+
+interface Props { trail: Node[] }
+const { trail } = Astro.props;
+const node = trail.at(-1)!;
+const prices = listingsUnder(trail).flatMap((l) => (l.price && !l.soldOut ? [l.price] : []));
+---
+<a href={hrefOf(trail)} class="node-card">
+  <span class="node-card-text">
+    <h3>{node.name}</h3>
+    <span class="muted">{node.blurb}</span>
+    <span class="node-card-from">{isOpen(trail) ? `From ${rs(Math.min(...prices))}` : 'Prices coming soon'}</span>
+  </span>
+  <Art name={node.art} />
+</a>

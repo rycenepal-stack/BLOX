@@ -1,0 +1,35 @@
+---
+import '../styles/globals.css';
+import '../styles/topBar.css';
+import { CartCount } from '../components/CartControls.tsx';
+import { catalog } from '../data/shop-data.ts';
+
+interface Props { title?: string; noindex?: boolean }
+const { title, noindex } = Astro.props;
+const root = Astro.url.pathname.split('/')[1].replace('.html', '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | Akuno` : 'Akuno: game top-ups in Nepal'}</title>
+    <meta name="description" content="Robux, Blox Fruits, PUBG Mobile, Mobile Legends and Free Fire top-ups in NPR." />
+    {noindex && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a href="/" class="topbar-logo">Akuno</a>
+        <nav aria-label="Games">
+          {catalog.map((g) => <a href={`/${g.slug}`} aria-current={root === g.slug ? 'true' : undefined}>{g.name}</a>)}
+        </nav>
+        <a href="/cart" class="topbar-cart">Cart<CartCount client:load /></a>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="footer">
+      <p class="wrap">Akuno is an independent shop, not affiliated with the games or publishers listed here.</p>
+    </footer>
+  </body>
+</html>

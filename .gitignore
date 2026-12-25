@@ -1,7 +1,8 @@
 node_modules
-.next
-next-env.d.ts
-*.tsbuildinfo
+dist
+.astro
+.wrangler
+.dev.vars*
 .env*
 .DS_Store
 .claude

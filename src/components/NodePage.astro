@@ -1,0 +1,44 @@
+---
+import Art from './Art.astro';
+import Crumbs from './Crumbs.astro';
+import NodeCard from './NodeCard.astro';
+import Products from './Products.astro';
+import { hrefOf, isOpen, listingsUnder, type Node } from '../data/shop-data.ts';
+
+interface Props { trail: Node[] }
+const { trail } = Astro.props;
+const node = trail.at(-1)!;
+const children = (node.children ?? []).map((c) => [...trail, c]);
+// Whole games without prices still show their packs; only empty shops are tucked away.
+const shown = children.filter((t) => listingsUnder(t).length > 0);
+const later = children.filter((t) => listingsUnder(t).length === 0);
+const items = node.products ? listingsUnder(trail) : [];
+const groups = [...new Set(items.map((l) => l.group))];
+---
+<div class="wrap">
+  <Crumbs trail={trail.slice(0, -1)} />
+  <header class="node-head">
+    <div>
+      <h1>{node.name}</h1>
+      <p class="muted">{node.blurb}</p>
+    </div>
+    {items.length > 0 && <Art name={node.art} />}
+  </header>
+
+  {shown.length > 0 && <div class="node-grid">{shown.map((t) => <NodeCard trail={t} />)}</div>}
+  {shown.length > 0 && later.length > 0 && (
+    <section class="group">
+      <h2>Opening later</h2>
+      <ul class="later">{later.map((t) => <li><a href={hrefOf(t)}>{t.at(-1)!.name}</a></li>)}</ul>
+    </section>
+  )}
+  {shown.length === 0 && items.length === 0 && <p class="note">Nothing on sale here yet. <a href="/roblox/blox-fruits">See Blox Fruits instead</a></p>}
+
+  {items.length > 0 && !isOpen(trail) && <p class="note">We are still setting prices for {trail[0].name}. You can’t order these yet.</p>}
+  {groups.map((g) => (
+    <section class="group">
+      {g && <h2>{g}</h2>}
+      <Products items={items.filter((l) => l.group === g)} />
+    </section>
+  ))}
+</div>

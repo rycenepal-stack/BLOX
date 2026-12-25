@@ -1,0 +1,10 @@
+---
+import { hrefOf, type Node } from '../data/shop-data.ts';
+
+interface Props { trail: Node[] }
+const { trail } = Astro.props;
+---
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  {trail.map((n, i) => <><span aria-hidden="true">/</span><a href={hrefOf(trail.slice(0, i + 1))}>{n.name}</a></>)}
+</nav>

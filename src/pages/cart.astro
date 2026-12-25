@@ -1,0 +1,7 @@
+---
+// Layout first: page styles must load after the global ones.
+import Layout from '../layouts/Layout.astro';
+import '../styles/cart.css';
+import Cart from '../components/Cart.tsx';
+---
+<Layout title="Cart"><Cart client:only="react" /></Layout>

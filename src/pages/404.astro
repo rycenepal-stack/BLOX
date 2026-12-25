@@ -1,0 +1,11 @@
+---
+// Layout first: page styles must load after the global ones.
+import Layout from '../layouts/Layout.astro';
+import '../styles/cart.css';
+---
+<Layout title="Page not found" noindex>
+  <div class="wrap order">
+    <h1>Page not found</h1>
+    <a href="/" class="btn">Browse games</a>
+  </div>
+</Layout>

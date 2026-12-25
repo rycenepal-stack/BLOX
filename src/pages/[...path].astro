@@ -1,0 +1,19 @@
+---
+// Layout first: page styles must load after the global ones.
+import Layout from '../layouts/Layout.astro';
+import '../styles/path.css';
+import ItemPage from '../components/ItemPage.astro';
+import NodePage from '../components/NodePage.astro';
+import { hrefOf, listings, trails, type Listing, type Node } from '../data/shop-data.ts';
+
+export const getStaticPaths = () => [
+  ...trails.map((trail) => ({ params: { path: hrefOf(trail).slice(1) }, props: { trail } })),
+  ...listings.map((item) => ({ params: { path: item.href.slice(1) }, props: { item } })),
+];
+
+type Props = { trail?: Node[]; item?: Listing };
+const { trail, item } = Astro.props as Props;
+---
+<Layout title={item?.name ?? trail!.at(-1)!.name}>
+  {item ? <ItemPage item={item} /> : <NodePage trail={trail!} />}
+</Layout>

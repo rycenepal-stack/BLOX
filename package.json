@@ -2,7 +2,29 @@
   "name": "akuno",
   "version": "0.1.0",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "typecheck": "tsc --noEmit" },
-  "dependencies": { "next": "16.3.4", "react": "^19.3.0", "react-dom": "^19.3.0" },
-  "devDependencies": { "@types/node": "^20", "@types/react": "^19", "@types/react-dom": "^19", "typescript": "^5" }
+  "scripts": {
+    "dev": "astro dev",
+    "worker": "wrangler dev --port 8787",
+    "start": "astro build && wrangler dev --port 3000",
+    "build": "astro build",
+    "deploy": "astro build && wrangler deploy",
+    "typecheck": "astro check",
+    "test": "node --test src/lib/build-order.test.ts"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "astro": "^7.5.3",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5",
+    "wrangler": "^4.177.0"
+  },
+  "type": "module"
 }

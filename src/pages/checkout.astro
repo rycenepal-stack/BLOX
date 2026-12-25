@@ -1,0 +1,8 @@
+---
+// Layout first: page styles must load after the global ones.
+import Layout from '../layouts/Layout.astro';
+import '../styles/cart.css';
+import '../styles/checkout.css';
+import Checkout from '../components/Checkout.tsx';
+---
+<Layout title="Checkout"><Checkout client:only="react" /></Layout>

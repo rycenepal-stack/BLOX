@@ -1,8 +1,5 @@
-'use client';
-
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useCart } from '../context/CartContext';
+import { addItem, useCart } from '../lib/cart.ts';
 
 export function Stepper({ qty, name, onChange }: { qty: number; name: string; onChange: (qty: number) => void }) {
   return (
@@ -15,7 +12,7 @@ export function Stepper({ qty, name, onChange }: { qty: number; name: string; on
 }
 
 export function AddButton({ id, name }: { id: string; name: string }) {
-  const { items, addItem } = useCart();
+  const { items } = useCart();
   const qty = items.find((l) => l.id === id)?.qty;
   return (
     <button type="button" className="btn btn--quiet btn--small" aria-label={`Add ${name}`} onClick={() => addItem(id)}>
@@ -25,15 +22,18 @@ export function AddButton({ id, name }: { id: string; name: string }) {
 }
 
 export function BuyBox({ id, name }: { id: string; name: string }) {
-  const { addItem } = useCart();
-  const router = useRouter();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   return (
     <div className="buybox">
       <Stepper qty={qty} name={name} onChange={(q) => { setQty(Math.max(1, q)); setAdded(false); }} />
       <button type="button" className="btn" onClick={() => { addItem(id, qty); setAdded(true); }}>{added ? 'Added to cart' : 'Add to cart'}</button>
-      <button type="button" className="btn btn--quiet" onClick={() => { if (!added) addItem(id, qty); router.push('/checkout'); }}>Buy now</button>
+      <button type="button" className="btn btn--quiet" onClick={() => { if (!added) addItem(id, qty); location.assign('/checkout'); }}>Buy now</button>
     </div>
   );
+}
+
+export function CartCount() {
+  const { totalCount } = useCart();
+  return totalCount > 0 && <b>{totalCount}</b>;
 }
