@@ -31,10 +31,10 @@ export default function Checkout() {
 
   // One account field per game in the cart. Blox Fruits uses Roblox's.
   const accounts = catalog.filter((g) => items.some((l) => l.trail[0] === g));
-  const fields: { key: string; label: string; type?: string }[] = [
-    { key: 'name', label: 'Your name' },
+  const fields: { key: string; label: string; type?: string; autoComplete?: string }[] = [
+    { key: 'name', label: 'Your name', autoComplete: 'name' },
     { key: 'contact', label: 'WhatsApp number or Instagram username' },
-    { key: 'email', label: 'Email, for your order confirmation', type: 'email' },
+    { key: 'email', label: 'Email, for your order confirmation', type: 'email', autoComplete: 'email' },
     ...accounts.map((g) => ({ key: g.slug, label: g.idLabel ?? g.name })),
   ];
 
@@ -53,6 +53,7 @@ export default function Checkout() {
       if (!response.ok) setError(result.error);
       else {
         setPlaced(result);
+        window.scrollTo(0, 0);
         clearCart();
       }
     } catch {
@@ -67,12 +68,13 @@ export default function Checkout() {
       {fields.map((f) => (
         <label key={f.key}>
           {f.label}
-          <input type={f.type} required maxLength={100} value={form[f.key] ?? ''} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })} />
+          {/* Phones must not capitalise or correct usernames. */}
+          <input type={f.type} autoComplete={f.autoComplete ?? 'off'} autoCapitalize={f.key === 'name' ? 'words' : 'none'} autoCorrect="off" spellCheck={false} required maxLength={100} value={form[f.key] ?? ''} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })} />
         </label>
       ))}
       <ul className="order-lines">
         {items.map((l) => (
-          <li key={l.id}><span className="order-name">{l.qty} x {l.name}</span><strong>{rs(l.price * l.qty)}</strong></li>
+          <li key={l.id}><span className="order-name">{l.qty} x {l.name}<small className="muted">{l.trail.slice(-2).map((n) => n.name).join(', ')}</small></span><strong>{rs(l.price * l.qty)}</strong></li>
         ))}
       </ul>
       <p className="order-total">Total <span>{rs(subtotal)}</span></p>

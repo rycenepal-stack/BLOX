@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MAX_QTY } from '../lib/build-order.ts';
 import { addItem, useCart } from '../lib/cart.ts';
 
 export function Stepper({ qty, name, onChange }: { qty: number; name: string; onChange: (qty: number) => void }) {
@@ -26,9 +27,9 @@ export function BuyBox({ id, name }: { id: string; name: string }) {
   const [added, setAdded] = useState(false);
   return (
     <div className="buybox">
-      <Stepper qty={qty} name={name} onChange={(q) => { setQty(Math.max(1, q)); setAdded(false); }} />
+      <Stepper qty={qty} name={name} onChange={(q) => { setQty(Math.min(MAX_QTY, Math.max(1, q))); setAdded(false); }} />
       <button type="button" className="btn" onClick={() => { addItem(id, qty); setAdded(true); }}>{added ? 'Added to cart' : 'Add to cart'}</button>
-      <button type="button" className="btn btn--quiet" onClick={() => { if (!added) addItem(id, qty); location.assign('/checkout'); }}>Buy now</button>
+      <button type="button" className="btn btn--quiet" onClick={() => { if (!added) addItem(id, qty); setAdded(true); location.assign('/checkout'); }}>Buy now</button>
     </div>
   );
 }

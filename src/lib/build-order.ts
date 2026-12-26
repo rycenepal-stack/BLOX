@@ -1,9 +1,11 @@
 import { listings } from '../data/shop-data.ts';
 
+export const MAX_QTY = 99;
 export type OrderInput = { name: string; contact: string; email: string; accounts: Record<string, string>; qtys: Record<string, number> };
 
 const text = (v: unknown) => {
-  const s = typeof v === 'string' ? v.trim() : '';
+  // One line only: a pasted line break could fake extra lines in the shop's email.
+  const s = typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '';
   return s.length > 0 && s.length <= 100 ? s : null;
 };
 
@@ -20,7 +22,7 @@ export function buildOrder(input: OrderInput) {
   const accounts: Record<string, string> = {};
   for (const [id, qty] of entries) {
     const l = listings.find((p) => p.id === id);
-    if (!l?.price || l.soldOut || !Number.isInteger(qty) || qty < 1 || qty > 99) return null;
+    if (!l?.price || l.soldOut || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return null;
     const game = l.trail[0];
     const account = text(input.accounts?.[game.slug]);
     if (!account) return null;

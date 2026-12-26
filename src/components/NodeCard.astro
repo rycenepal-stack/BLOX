@@ -12,7 +12,7 @@ const prices = listingsUnder(trail).flatMap((l) => (l.price && !l.soldOut ? [l.p
   <span class="node-card-text">
     <h3>{node.name}</h3>
     <span class="muted">{node.blurb}</span>
-    <span class="node-card-from">{isOpen(trail) ? `From ${rs(Math.min(...prices))}` : 'Prices coming soon'}</span>
+    <span class="node-card-from">{prices.length ? `From ${rs(Math.min(...prices))}` : isOpen(trail) ? 'Out of stock' : 'Prices coming soon'}</span>
   </span>
   <Art name={node.art} />
 </a>

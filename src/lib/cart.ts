@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { listings } from '../data/shop-data.ts';
+import { MAX_QTY } from './build-order.ts';
 
 // Only id -> qty is stored, so names and prices always come from shop-data.
 // Every page is separate, so the cart lives in localStorage and all components share this store.
@@ -49,7 +50,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-export const setQty = (id: string, qty: number) => write({ ...read(), [id]: Math.max(0, qty) });
+export const setQty = (id: string, qty: number) => write({ ...read(), [id]: Math.min(MAX_QTY, Math.max(0, qty)) });
 export const addItem = (id: string, qty = 1) => setQty(id, (read()[id] ?? 0) + qty);
 export const clearCart = () => write({});
 

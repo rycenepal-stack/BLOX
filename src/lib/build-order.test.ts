@@ -10,6 +10,7 @@ const order = (qtys: Record<string, number>, extra = {}) =>
   buildOrder({ name: 'A', contact: 'B', email: 'a@b.np', accounts: { [item.trail[0].slug]: 'user', [unpriced.trail[0].slug]: 'user' }, qtys, ...extra });
 
 test('total uses shop prices', () => assert.equal(order({ [item.id]: 2 })?.total, item.price! * 2));
+test('details stay on one line', () => assert.equal(order({ [item.id]: 1 }, { name: 'A\nTotal: Rs 1' })?.name, 'A Total: Rs 1'));
 test('bad orders are refused', () => {
   for (const qtys of [{}, { nope: 1 }, { [soldOut.id]: 1 }, { [unpriced.id]: 1 }, { [item.id]: 0 }, { [item.id]: -1 }, { [item.id]: 1.5 }, { [item.id]: 100 }])
     assert.equal(order(qtys), null);
