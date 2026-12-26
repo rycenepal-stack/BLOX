@@ -12,15 +12,22 @@ const hero = [
   ['fruit-kitsune', 40, 172, 168], ['coins', 240, 128, 150], ['fruit-dough', 440, 172, 160], ['diamond', 640, 120, 140],
   ['fruit-ice', 840, 172, 138], ['spotify', 1040, 122, 118], ['fruit-dragon', 1240, 152, 186],
 ] as const;
+// Phones get only the last two curves, so the line is whole at every width.
+const lines = [
+  { size: 'wide', viewBox: '-67 3 1433 274', start: 'M-60 110V170A100 100 0 0 0 140 170V110A100 100 0 0 1 340 110V170A100 100 0 0 0 540 170V110A100 100 0 0 1 740 110V170A100 100 0 0 0 940 170V110', art: hero },
+  { size: 'small', viewBox: '933 3 433 274', start: 'M940 200V110', art: hero.slice(-2) },
+];
 const popular = listings.filter((l) => l.href.startsWith(fruits)).slice(0, 6);
 ---
 <Layout>
-  <div class="home-hero">
-    <div class="wrap"><h1>Game and music <span class="nowrap">top-ups,</span> priced in rupees</h1></div>
-    <svg class="home-line" viewBox="0 0 1440 290" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      {hero.map(([art, x, y, size]) => <image href={`/art/${art}.webp`} x={x - size / 2} y={y - size / 2} width={size} height={size} />)}
-      <path d="M-60 110V170A100 100 0 0 0 140 170V110A100 100 0 0 1 340 110V170A100 100 0 0 0 540 170V110A100 100 0 0 1 740 110V170A100 100 0 0 0 940 170V110A100 100 0 0 1 1140 110V170A100 100 0 0 0 1240 270A119 119 0 1 0 1156 67" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" />
-    </svg>
+  <div class="wrap home-hero">
+    <h1>Game and music <span class="nowrap">top-ups,</span> priced in rupees</h1>
+    {lines.map(({ size, viewBox, start, art }) => (
+      <svg class={`home-line ${size}`} viewBox={viewBox} aria-hidden="true">
+        {art.map(([name, x, y, size]) => <image href={`/art/${name}.webp`} x={x - size / 2} y={y - size / 2} width={size} height={size} />)}
+        <path d={`${start}A100 100 0 0 1 1140 110V170A100 100 0 0 0 1240 270A119 119 0 1 0 1156 67`} fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" />
+      </svg>
+    ))}
   </div>
   <div class="wrap home">
     <div class="node-grid home-games">{catalog.map((g) => <NodeCard trail={[g]} />)}</div>
