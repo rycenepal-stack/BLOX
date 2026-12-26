@@ -1,8 +1,9 @@
 import { createClient } from '@supabase/supabase-js';
 import { buildOrder } from '../src/lib/build-order.ts';
-import { SUPABASE_URL } from '../src/lib/supabase-project.ts';
 
 type Env = { ASSETS: { fetch(request: Request): Promise<Response> }; SUPABASE_SECRET_KEY?: string };
+
+const SUPABASE_URL = 'https://ibiwfwuieimsocceutdl.supabase.co';
 
 // Pages are static files. This only runs for /api/* (see wrangler.jsonc).
 export default {
