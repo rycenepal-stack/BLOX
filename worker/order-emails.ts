@@ -4,9 +4,13 @@ import { rs } from '../src/data/shop-data.ts';
 type Order = NonNullable<ReturnType<typeof buildOrder>>;
 export type EmailEnv = { RESEND_API_KEY?: string; EMAIL_FROM?: string; ORDER_ALERT_EMAIL?: string };
 
-// One email to the customer, one to the shop. A failed email is logged and never affects the saved order.
-export async function sendOrderEmails(env: EmailEnv, id: number, order: Order) {
-  if (!env.RESEND_API_KEY || !env.EMAIL_FROM) return console.error('Order emails are off: RESEND_API_KEY or EMAIL_FROM is not set');
+// One email to the customer, one to the shop. A failed email never affects the saved order.
+// Returns one line per email for the activity log.
+export async function sendOrderEmails(env: EmailEnv, id: number, order: Order): Promise<string[]> {
+  if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
+    console.error('Order emails are off: RESEND_API_KEY or EMAIL_FROM is not set');
+    return [`Order #${id}: no emails sent, they are not set up`];
+  }
 
   const send = async (label: string, to: string, subject: string, text: string, replyTo?: string) => {
     try {
@@ -16,10 +20,15 @@ export async function sendOrderEmails(env: EmailEnv, id: number, order: Order) {
         body: JSON.stringify({ from: env.EMAIL_FROM, to, subject, text, reply_to: replyTo }),
         signal: AbortSignal.timeout(10_000),
       });
-      if (!res.ok) console.error(`Order #${id}: ${label} email failed`, res.status, await res.text());
+      if (res.ok) {
+        console.log({ event: 'email_sent', order: id, to: label });
+        return `Order #${id}: ${label} email sent`;
+      }
+      console.error({ event: 'email_failed', order: id, to: label, status: res.status, reason: await res.text() });
     } catch (error) {
-      console.error(`Order #${id}: ${label} email failed`, error);
+      console.error({ event: 'email_failed', order: id, to: label, reason: String(error) });
     }
+    return `Order #${id}: ${label} email FAILED`;
   };
 
   const lines = [...order.items.map((i) => `${i.qty} x ${i.name} (${i.section}): ${rs(i.price * i.qty)}`), '', `Total: ${rs(order.total)}`].join('\n');
@@ -31,5 +40,5 @@ export async function sendOrderEmails(env: EmailEnv, id: number, order: Order) {
   if (env.ORDER_ALERT_EMAIL) mails.push(send('shop', env.ORDER_ALERT_EMAIL, `New order #${id}: ${rs(order.total)}`,
     [`Name: ${order.name}`, `Contact: ${order.contact}`, `Email: ${order.email}`, ...accounts, '', lines].join('\n'), order.email));
   else console.error('ORDER_ALERT_EMAIL is not set, so the shop gets no order emails');
-  await Promise.all(mails);
+  return Promise.all(mails);
 }

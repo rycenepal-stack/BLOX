@@ -9,12 +9,17 @@ const body = { name: 'Asha', contact: '98', email: 'asha@test.np', accounts: { [
 async function place({ resend = 200, saved = true, allowed = true } = {}) {
   const mails: { to: string; from: string; text: string; reply_to?: string }[] = [];
   let row: Record<string, unknown> | undefined;
+  let log: string[] = [];
   globalThis.fetch = async (input, init) => {
     const url = String(input instanceof Request ? input.url : input);
     if (url === 'https://api.resend.com/emails') {
       assert.equal(new Headers(init?.headers).get('Authorization'), 'Bearer re_test');
       mails.push(JSON.parse(String(init?.body)));
       return Response.json({}, { status: resend });
+    }
+    if (url.includes('/activity')) {
+      log = JSON.parse(String(init?.body)).map((l: { summary: string }) => l.summary);
+      return new Response(null, { status: 201 });
     }
     row = JSON.parse(String(init?.body));
     return saved ? Response.json({ id: 1001, total: row!.total }) : Response.json({ message: 'down' }, { status: 500 });
@@ -26,23 +31,29 @@ async function place({ resend = 200, saved = true, allowed = true } = {}) {
     { waitUntil: (p) => pending.push(p) },
   );
   await Promise.all(pending);
-  return { response, mails, row };
+  return { response, mails, row, log };
 }
 
 test('a saved order emails the customer and the shop', async () => {
-  const { response, mails, row } = await place();
+  const { response, mails, row, log } = await place();
   assert.equal(response.status, 200);
   assert.equal(row!.email, 'asha@test.np');
   const [customer, shop] = mails;
   assert.deepEqual([customer.to, shop.to, shop.reply_to], ['asha@test.np', 'shop@a.test', 'asha@test.np']);
   assert.ok(customer.text.includes(item.name) && !/Asha|asha_rblx/.test(customer.text));
   assert.ok(shop.text.includes('asha_rblx'));
+  assert.match(log[0], /^Order #1001: placed, Rs /);
+  assert.deepEqual(log.slice(1), ['Order #1001: customer email sent', 'Order #1001: shop email sent']);
 });
-test('a failed email does not fail the order', async () => assert.equal((await place({ resend: 500 })).response.status, 200));
+test('a failed email is logged and does not fail the order', async () => {
+  const { response, log } = await place({ resend: 500 });
+  assert.equal(response.status, 200);
+  assert.deepEqual(log.slice(1), ['Order #1001: customer email FAILED', 'Order #1001: shop email FAILED']);
+});
 test('no email without a saved order', async () => {
   for (const [options, status] of [[{ saved: false }, 503], [{ allowed: false }, 429]] as const) {
-    const { response, mails } = await place(options);
+    const { response, mails, log } = await place(options);
     assert.equal(response.status, status);
-    assert.equal(mails.length, 0);
+    assert.equal(mails.length + log.length, 0);
   }
 });
