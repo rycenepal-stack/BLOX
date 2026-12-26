@@ -14,8 +14,8 @@ const root = Astro.url.pathname.split('/')[1].replace('.html', '');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} | Akuno` : 'Akuno: game top-ups in Nepal'}</title>
-    <meta name="description" content="Robux, Blox Fruits, PUBG Mobile, Mobile Legends and Free Fire top-ups in NPR." />
+    <title>{title ? `${title} | Akuno` : 'Akuno: game and Spotify top-ups in Nepal'}</title>
+    <meta name="description" content="Robux, Blox Fruits, Spotify Premium and Free Fire top-ups in NPR." />
     <meta name="theme-color" content="#f4f1eb" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {noindex && <meta name="robots" content="noindex" />}
@@ -24,7 +24,7 @@ const root = Astro.url.pathname.split('/')[1].replace('.html', '');
     <header class="topbar">
       <div class="wrap">
         <a href="/" class="topbar-logo"><Logo /></a>
-        <nav aria-label="Games">
+        <nav aria-label="Shop">
           {catalog.map((g) => <a href={`/${g.slug}`} data-game={g.slug} aria-current={root === g.slug ? 'true' : undefined}>{g.name}</a>)}
         </nav>
         <a href="/cart" class="topbar-cart">Cart<CartCount client:load /></a>
@@ -34,7 +34,7 @@ const root = Astro.url.pathname.split('/')[1].replace('.html', '');
     <footer class="footer">
       <div class="wrap">
         <Logo />
-        <p>Akuno is an independent shop, not affiliated with the games or publishers listed here.</p>
+        <p>Akuno is an independent shop, not affiliated with the games, brands or publishers listed here.</p>
       </div>
     </footer>
   </body>

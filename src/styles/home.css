@@ -1,5 +1,5 @@
 .home-hero { overflow: hidden; }
-.home-hero h1 { max-width: 13ch; padding-top: 40px; }
+.home-hero h1 { max-width: 17ch; padding-top: 40px; }
 /* The logo's line, carried across the page. The art sits in its curves. */
 .home-line { display: block; width: 100%; height: clamp(190px, 21.5vw, 400px); margin-top: 28px; }
 .home section { margin-top: 104px; }

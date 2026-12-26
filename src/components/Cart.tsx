@@ -9,7 +9,7 @@ export default function Cart() {
     return (
       <div className="wrap order">
         <h1>Your cart is empty</h1>
-        <a href="/" className="btn">Browse games</a>
+        <a href="/" className="btn">Browse the shop</a>
       </div>
     );
   }

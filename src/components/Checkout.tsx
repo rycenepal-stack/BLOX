@@ -15,7 +15,7 @@ export default function Checkout() {
         <h1>Order #{placed.id} received</h1>
         <p>Total: {rs(placed.total)}. Keep your order number.</p>
         <p className="muted">Do not pay yet. We check stock first, then message you with payment details. We never ask for your password.</p>
-        <a href="/" className="btn">Browse games</a>
+        <a href="/" className="btn">Browse the shop</a>
       </div>
     );
   }
@@ -24,7 +24,7 @@ export default function Checkout() {
     return (
       <div className="wrap order">
         <h1>Nothing to check out</h1>
-        <a href="/" className="btn">Browse games</a>
+        <a href="/" className="btn">Browse the shop</a>
       </div>
     );
   }
