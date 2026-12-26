@@ -1,10 +1,13 @@
+/* Paper and ink come from the logo. Each game sets its own --tint. */
 :root {
-  --bg: #0d0b12;
-  --surface: #16131e;
-  --raised: #201c2b;
-  --line: #2a2538;
-  --text: #f2eff8;
-  --muted: #a29bb3;
-  --accent: #8f63ff;
-  --accent-text: #b79bff;
+  --bg: #f4f1eb;
+  --surface: #e9e4d9;
+  --line: #d6d0c3;
+  --text: #252221;
+  --muted: #5e5850;
+  --tint: var(--surface);
 }
+[data-game='roblox'] { --tint: #d9d5ee; }
+[data-game='pubg-mobile'] { --tint: #dadfb8; }
+[data-game='mobile-legends'] { --tint: #c6dcf0; }
+[data-game='free-fire'] { --tint: #f3cfb8; }

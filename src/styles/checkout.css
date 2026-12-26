@@ -1,3 +1,4 @@
-.checkout { gap: 20px; }
-.checkout label { width: 100%; display: grid; gap: 8px; font-weight: 600; }
-.checkout input { min-height: 50px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.checkout { gap: 22px; }
+.checkout label { width: 100%; display: grid; gap: 8px; font-weight: 500; }
+.checkout input { min-height: 54px; padding: 0 20px; border: 2px solid var(--muted); border-radius: 27px; background: none; font-weight: 400; }
+.checkout input:focus { border-color: var(--text); }

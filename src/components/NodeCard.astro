@@ -8,7 +8,7 @@ const { trail } = Astro.props;
 const node = trail.at(-1)!;
 const prices = listingsUnder(trail).flatMap((l) => (l.price && !l.soldOut ? [l.price] : []));
 ---
-<a href={hrefOf(trail)} class="node-card">
+<a href={hrefOf(trail)} class="node-card" data-game={trail[0].slug}>
   <span class="node-card-text">
     <h3>{node.name}</h3>
     <span class="muted">{node.blurb}</span>

@@ -7,17 +7,28 @@ import Products from '../components/Products.astro';
 import { catalog, listings } from '../data/shop-data.ts';
 
 const fruits = '/roblox/blox-fruits/permanent-fruits';
+// Art in the hero line, left to right: a curve's centre x, y and the picture's size.
+const hero = [
+  ['fruit-kitsune', 40, 172, 168], ['crystals', 240, 128, 150], ['fruit-dough', 440, 172, 160], ['diamond', 640, 120, 140],
+  ['fruit-ice', 840, 172, 138], ['crate', 1040, 128, 140], ['fruit-dragon', 1240, 152, 186],
+] as const;
 const popular = listings.filter((l) => l.href.startsWith(fruits)).slice(0, 6);
 ---
 <Layout>
+  <div class="home-hero">
+    <div class="wrap"><h1>Game top-ups, priced in rupees</h1></div>
+    <svg class="home-line" viewBox="0 0 1440 290" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      {hero.map(([art, x, y, size]) => <image href={`/art/${art}.webp`} x={x - size / 2} y={y - size / 2} width={size} height={size} />)}
+      <path d="M-60 110V170A100 100 0 0 0 140 170V110A100 100 0 0 1 340 110V170A100 100 0 0 0 540 170V110A100 100 0 0 1 740 110V170A100 100 0 0 0 940 170V110A100 100 0 0 1 1140 110V170A100 100 0 0 0 1240 270A119 119 0 1 0 1156 67" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" />
+    </svg>
+  </div>
   <div class="wrap home">
-    <h1>Game top-ups, priced in rupees</h1>
     <div class="node-grid home-games">{catalog.map((g) => <NodeCard trail={[g]} />)}</div>
 
-    <section>
+    <section data-game="roblox">
       <div class="section-head">
         <h2>Permanent Blox Fruits</h2>
-        <a href={fruits}>See all</a>
+        <a href={fruits} class="link">See all</a>
       </div>
       <Products items={popular} />
     </section>

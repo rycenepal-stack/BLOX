@@ -1,9 +1,9 @@
-.order { max-width: 760px; padding-top: 48px; display: grid; gap: 28px; justify-items: start; }
-.order-lines { width: 100%; border-top: 1px solid var(--line); }
-.order-lines li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.order-lines img { width: 64px; height: 64px; padding: 7px; border-radius: 8px; background: var(--surface); }
+.order { max-width: 800px; padding-top: 56px; display: grid; gap: 32px; justify-items: start; }
+.order-lines { width: 100%; border-top: 2px solid var(--text); }
+.order-lines li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.order-lines img { width: 72px; height: 72px; padding: 9px; border-radius: 20px; background: var(--surface); }
 .order-name { flex: 1 1 160px; }
-.order-name a { font-weight: 600; }
-.order-name small { display: block; font-size: 14px; }
-.order-lines strong { min-width: 90px; margin-left: auto; text-align: right; font-weight: 600; }
-.order-total { width: 100%; display: flex; justify-content: space-between; font-size: 22px; font-weight: 600; }
+.order-name a { font-weight: 500; }
+.order-name small { display: block; font-size: 15px; }
+.order-lines strong { min-width: 90px; margin-left: auto; text-align: right; font-weight: 500; }
+.order-total { width: 100%; display: flex; justify-content: space-between; font-size: 26px; }

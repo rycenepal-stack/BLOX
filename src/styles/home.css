@@ -1,21 +1,15 @@
-.home { padding-top: 56px; }
-.home h1 { max-width: 14ch; margin-bottom: 36px; }
-.home section { margin-top: 80px; }
-.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
-.section-head a { color: var(--accent-text); font-weight: 600; }
-.home-how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 40px; padding-top: 28px; border-top: 1px solid var(--line); }
-.home-how p { color: var(--muted); }
-@media (min-width: 761px) {
-  .home-games { grid-template-columns: 1.25fr 1fr; grid-template-rows: repeat(3, 176px); }
-  .home-games .node-card { min-height: 0; }
-  .home-games .node-card:first-child { grid-row: span 3; }
-  .home-games .node-card:first-child h3 { font-size: 34px; }
-  .home-games .node-card:first-child .node-card-text { padding: 32px; }
-  .home-games .node-card:first-child img { height: auto; max-height: none; width: 58%; right: 28px; bottom: 28px; }
-}
+.home-hero { overflow: hidden; }
+.home-hero h1 { max-width: 13ch; padding-top: 40px; }
+/* The logo's line, carried across the page. The art sits in its curves. */
+.home-line { display: block; width: 100%; height: clamp(190px, 21.5vw, 400px); margin-top: 28px; }
+.home section { margin-top: 104px; }
+.home .home-games { margin-top: 64px; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 28px; }
+.home-how { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px 48px; }
+.home-how p { font-size: 19px; }
 @media (max-width: 760px) {
-  .home { padding-top: 32px; }
-  .home h1 { margin-bottom: 24px; }
-  .home section { margin-top: 56px; }
+  .home-hero h1 { padding-top: 24px; }
+  .home section { margin-top: 72px; }
+  .home .home-games { margin-top: 40px; }
   .home-how { grid-template-columns: 1fr; }
 }
