@@ -37,5 +37,7 @@ const root = Astro.url.pathname.split('/')[1].replace('.html', '');
         <p>Akuno is an independent shop, not affiliated with the games, brands or publishers listed here.</p>
       </div>
     </footer>
+    {/* Cloudflare Web Analytics: visit counts, no cookies. The token is public. A new domain needs its own. */}
+    {import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e0332dffe0f6464ebe5ef16848af1126"}'></script>}
   </body>
 </html>

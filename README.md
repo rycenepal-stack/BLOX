@@ -11,6 +11,7 @@ Static Astro pages plus one Cloudflare Worker, in TypeScript. Orders are saved i
 - Pages: `src/pages`. Cart and checkout are React components in `src/components`.
 - Orders: `worker/index.ts` checks and saves them. The order list and database setup are in a separate private project.
 - Logs: Cloudflare > Workers > blox > Observability (7 days). Orders and their emails are also saved on the Activity page of the admin.
+- Visits: Cloudflare > Web Analytics. The counter is in `src/layouts/Layout.astro`.
 - Colours: `src/styles/theme.css`. Pictures: `public/art`.
 
 The Worker needs these secrets, in `.env` on this computer and through `npx wrangler secret put NAME` once deployed. Never commit them.
