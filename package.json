@@ -9,7 +9,7 @@
     "build": "astro build",
     "deploy": "astro build && wrangler deploy",
     "typecheck": "astro check",
-    "test": "node --test src/lib/build-order.test.ts"
+    "test": "node --test src/lib/build-order.test.ts worker/index.test.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",

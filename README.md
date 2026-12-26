@@ -12,4 +12,9 @@ Static Astro pages plus one Cloudflare Worker, in TypeScript. Orders are saved i
 - Orders: `worker/index.ts` checks and saves them. The order list and database setup are in a separate private project.
 - Colours: `src/styles/theme.css`. Pictures: `public/art`.
 
-The Worker needs the secret `SUPABASE_SECRET_KEY`: in `.dev.vars` on this computer, and through `npx wrangler secret put SUPABASE_SECRET_KEY` once deployed. Never commit it.
+The Worker needs these secrets, in `.env` on this computer and through `npx wrangler secret put NAME` once deployed. Never commit them.
+
+- `SUPABASE_SECRET_KEY`: saves orders.
+- `RESEND_API_KEY`: sends the order emails.
+- `EMAIL_FROM`: the sender, such as `Akuno <orders@YOUR-DOMAIN>`. The domain must be verified in Resend.
+- `ORDER_ALERT_EMAIL`: where the shop gets new orders.

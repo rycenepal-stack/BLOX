@@ -1,6 +1,6 @@
 import { listings } from '../data/shop-data.ts';
 
-export type OrderInput = { name: string; contact: string; accounts: Record<string, string>; qtys: Record<string, number> };
+export type OrderInput = { name: string; contact: string; email: string; accounts: Record<string, string>; qtys: Record<string, number> };
 
 const text = (v: unknown) => {
   const s = typeof v === 'string' ? v.trim() : '';
@@ -12,8 +12,9 @@ const text = (v: unknown) => {
 export function buildOrder(input: OrderInput) {
   const name = text(input?.name);
   const contact = text(input?.contact);
+  const email = text(input?.email);
   const entries = Object.entries(input?.qtys ?? {});
-  if (!name || !contact || entries.length === 0) return null;
+  if (!name || !contact || !email || !/^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(email) || entries.length === 0) return null;
 
   const items = [];
   const accounts: Record<string, string> = {};
@@ -26,5 +27,5 @@ export function buildOrder(input: OrderInput) {
     accounts[game.idLabel ?? game.name] = account;
     items.push({ id, name: l.name, section: l.trail.slice(-2).map((n) => n.name).join(', '), qty, price: l.price });
   }
-  return { name, contact, accounts, items, total: items.reduce((sum, i) => sum + i.price * i.qty, 0) };
+  return { name, contact, email, accounts, items, total: items.reduce((sum, i) => sum + i.price * i.qty, 0) };
 }

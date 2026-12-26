@@ -13,7 +13,7 @@ export default function Checkout() {
     return (
       <div className="wrap order">
         <h1>Order #{placed.id} received</h1>
-        <p>Total: {rs(placed.total)}. Keep your order number.</p>
+        <p>Total: {rs(placed.total)}. Keep your order number. We are emailing you a copy.</p>
         <p className="muted">Do not pay yet. We check stock first, then message you with payment details. We never ask for your password.</p>
         <a href="/" className="btn">Browse the shop</a>
       </div>
@@ -31,9 +31,10 @@ export default function Checkout() {
 
   // One account field per game in the cart. Blox Fruits uses Roblox's.
   const accounts = catalog.filter((g) => items.some((l) => l.trail[0] === g));
-  const fields = [
+  const fields: { key: string; label: string; type?: string }[] = [
     { key: 'name', label: 'Your name' },
     { key: 'contact', label: 'WhatsApp number or Instagram username' },
+    { key: 'email', label: 'Email, for your order confirmation', type: 'email' },
     ...accounts.map((g) => ({ key: g.slug, label: g.idLabel ?? g.name })),
   ];
 
@@ -42,11 +43,11 @@ export default function Checkout() {
     setSending(true);
     setError('');
     try {
-      const { name, contact, ...ids } = form;
+      const { name, contact, email, ...ids } = form;
       const response = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, contact, accounts: ids, qtys: Object.fromEntries(items.map((l) => [l.id, l.qty])) }),
+        body: JSON.stringify({ name, contact, email, accounts: ids, qtys: Object.fromEntries(items.map((l) => [l.id, l.qty])) }),
       });
       const result = await response.json();
       if (!response.ok) setError(result.error);
@@ -66,7 +67,7 @@ export default function Checkout() {
       {fields.map((f) => (
         <label key={f.key}>
           {f.label}
-          <input required maxLength={100} value={form[f.key] ?? ''} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })} />
+          <input type={f.type} required maxLength={100} value={form[f.key] ?? ''} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })} />
         </label>
       ))}
       <ul className="order-lines">

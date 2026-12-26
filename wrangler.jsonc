@@ -3,6 +3,8 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
+  // 5 orders a minute per IP address
+  "ratelimits": [{ "name": "ORDER_LIMIT", "namespace_id": "3000", "simple": { "limit": 5, "period": 60 } }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
