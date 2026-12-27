@@ -2,6 +2,12 @@
   "name": "blox",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
+  // Setting routes turns the workers.dev address off unless it is kept on here.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "akuno.shop", "custom_domain": true },
+    { "pattern": "www.akuno.shop", "custom_domain": true }
+  ],
   "observability": { "enabled": true },
   // 5 orders a minute per IP address
   "ratelimits": [{ "name": "ORDER_LIMIT", "namespace_id": "3000", "simple": { "limit": 5, "period": 60 } }],
