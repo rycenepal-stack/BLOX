@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from 'react';
-import { MAX_QTY } from './build-order.ts';
+import { listings } from '../data/shop-data.ts';
+import { canSell } from './build-order.ts';
 
-// id -> how many are left. A product that is not listed here is not counted and always sells.
+// Stock key -> how many are left, see stockKey. What is not listed here is not counted and always sells.
 type Stock = Record<string, number>;
 const none: Stock = {};
 const listeners = new Set<() => void>();
@@ -27,5 +28,5 @@ export function subscribeStock(listener: () => void) {
   return () => { listeners.delete(listener); };
 }
 
-export const left = (id: string, from = stock) => Math.min(MAX_QTY, from[id] ?? MAX_QTY);
+export const left = (id: string, from = stock) => canSell(listings.find((l) => l.id === id) ?? { id }, from);
 export const useStock = () => useSyncExternalStore(subscribeStock, () => stock, () => none);

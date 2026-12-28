@@ -1,7 +1,8 @@
 // Selling prices in NPR. Never put cost prices in this repo: it is public.
 // Every node and product below gets its own page; the URL is the slugs joined together.
 // A product without a price shows "Price coming soon" and cannot be ordered. Stock is set in the admin, by product id.
-export type Product = { id: string; slug: string; name: string; art?: string; group?: string; price?: number };
+// `robux` is how many Robux a pack holds: all packs sell from one Robux total.
+export type Product = { id: string; slug: string; name: string; art?: string; group?: string; price?: number; robux?: number };
 export type Node = {
   slug: string;
   name: string;
@@ -26,23 +27,23 @@ export const catalog: Node[] = [
         art: "coins",
         blurb: "Added by website or gift card.",
         products: [
-          { id: "robux-web-55", slug: "55-robux", name: "55 Robux", price: 109 },
-          { id: "robux-web-110", slug: "110-robux", name: "110 Robux", price: 218 },
-          { id: "robux-web-166", slug: "166-robux", name: "166 Robux", price: 329 },
-          { id: "robux-web-221", slug: "221-robux", name: "221 Robux", price: 438 },
-          { id: "robux-web-277", slug: "277-robux", name: "277 Robux", price: 548 },
-          { id: "robux-web-332", slug: "332-robux", name: "332 Robux", price: 657 },
-          { id: "robux-web-388", slug: "388-robux", name: "388 Robux", price: 768 },
-          { id: "robux-web-443", slug: "443-robux", name: "443 Robux", price: 877 },
-          { id: "robux-web-499", slug: "499-robux", name: "499 Robux", price: 988 },
-          { id: "robux-web-555", slug: "555-robux", name: "555 Robux", price: 1099 },
-          { id: "robux-web-721", slug: "721-robux", name: "721 Robux", price: 1428 },
-          { id: "robux-web-832", slug: "832-robux", name: "832 Robux", price: 1647 },
-          { id: "robux-web-999", slug: "999-robux", name: "999 Robux", price: 1978 },
-          { id: "robux-web-1-110", slug: "1110-robux", name: "1,110 Robux", price: 2198 },
-          { id: "robux-web-1-388", slug: "1388-robux", name: "1,388 Robux", price: 2748 },
-          { id: "robux-web-1-666", slug: "1666-robux", name: "1,666 Robux", price: 3299 },
-          { id: "robux-web-2-000", slug: "2000-robux", name: "2,000 Robux", price: 3960 },
+          { id: "robux-web-55", slug: "55-robux", name: "55 Robux", price: 109, robux: 55 },
+          { id: "robux-web-110", slug: "110-robux", name: "110 Robux", price: 218, robux: 110 },
+          { id: "robux-web-166", slug: "166-robux", name: "166 Robux", price: 329, robux: 166 },
+          { id: "robux-web-221", slug: "221-robux", name: "221 Robux", price: 438, robux: 221 },
+          { id: "robux-web-277", slug: "277-robux", name: "277 Robux", price: 548, robux: 277 },
+          { id: "robux-web-332", slug: "332-robux", name: "332 Robux", price: 657, robux: 332 },
+          { id: "robux-web-388", slug: "388-robux", name: "388 Robux", price: 768, robux: 388 },
+          { id: "robux-web-443", slug: "443-robux", name: "443 Robux", price: 877, robux: 443 },
+          { id: "robux-web-499", slug: "499-robux", name: "499 Robux", price: 988, robux: 499 },
+          { id: "robux-web-555", slug: "555-robux", name: "555 Robux", price: 1099, robux: 555 },
+          { id: "robux-web-721", slug: "721-robux", name: "721 Robux", price: 1428, robux: 721 },
+          { id: "robux-web-832", slug: "832-robux", name: "832 Robux", price: 1647, robux: 832 },
+          { id: "robux-web-999", slug: "999-robux", name: "999 Robux", price: 1978, robux: 999 },
+          { id: "robux-web-1-110", slug: "1110-robux", name: "1,110 Robux", price: 2198, robux: 1110 },
+          { id: "robux-web-1-388", slug: "1388-robux", name: "1,388 Robux", price: 2748, robux: 1388 },
+          { id: "robux-web-1-666", slug: "1666-robux", name: "1,666 Robux", price: 3299, robux: 1666 },
+          { id: "robux-web-2-000", slug: "2000-robux", name: "2,000 Robux", price: 3960, robux: 2000 },
         ],
       },
       {

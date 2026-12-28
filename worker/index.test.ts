@@ -3,7 +3,7 @@ import test from 'node:test';
 import { listings } from '../src/data/shop-data.ts';
 import worker from './index.ts';
 
-const item = listings.find((l) => l.price)!;
+const item = listings.find((l) => l.price && !l.robux)!;
 const body = { name: 'Asha', contact: '98', email: 'asha@test.np', accounts: { [item.trail[0].slug]: 'asha_rblx' }, qtys: { [item.id]: 2 }, screenshot: '/9j/AAAA' };
 
 async function place({ resend = 200, saved = true, allowed = true, screenshot = body.screenshot as unknown, short = false, gone = false } = {}) {
@@ -17,7 +17,7 @@ async function place({ resend = 200, saved = true, allowed = true, screenshot = 
       mails.push(JSON.parse(String(init?.body)));
       return Response.json({}, { status: resend });
     }
-    if (url.includes('/stock')) return Response.json((url.includes('qty=lte.0') ? gone : short) ? [{ product_id: item.id }] : []);
+    if (url.includes('/stock')) return Response.json((url.includes('qty=lt.0') ? short : gone) ? [{ product_id: item.id, qty: 0 }] : []);
     if (url.includes('/activity')) {
       log = [JSON.parse(String(init?.body))].flat().map((l: { summary: string }) => l.summary);
       return new Response(null, { status: 201 });
@@ -63,10 +63,10 @@ test('an out-of-stock order is refused and the shop sees who tried', async () =>
   assert.match(log[0], /^Order refused, out of stock: .*asha@test\.np/);
 });
 test('visitors see what is left, capped', async () => {
-  globalThis.fetch = async () => Response.json([{ product_id: 'a', qty: 5000 }, { product_id: 'b', qty: -2 }, { product_id: 'c', qty: 3 }]);
+  globalThis.fetch = async () => Response.json([{ product_id: 'a', qty: 5000 }, { product_id: 'b', qty: -2 }, { product_id: 'c', qty: 3 }, { product_id: 'robux', qty: 5000 }]);
   const env = { ASSETS: { fetch: async () => new Response() }, ORDER_LIMIT: { limit: async () => ({ success: true }) }, SUPABASE_SECRET_KEY: 'k' };
   const get = () => worker.fetch(new Request('https://a.test/api/stock'), env, { waitUntil: () => {} });
-  assert.deepEqual(await (await get()).json(), { a: 99, b: 0, c: 3 });
+  assert.deepEqual(await (await get()).json(), { a: 99, b: 0, c: 3, robux: 5000 });
   globalThis.fetch = async () => { throw new Error('read again too soon'); };
   assert.equal((await get()).status, 200);
 });

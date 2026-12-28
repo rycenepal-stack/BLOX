@@ -1,6 +1,12 @@
 import { listings } from '../data/shop-data.ts';
 
 export const MAX_QTY = 99;
+
+// Which stock count a product uses, and how many can be sold from it. No count means it always sells.
+export const stockKey = (p: { id: string; robux?: number }) => (p.robux ? 'robux' : p.id);
+export const canSell = (p: { id: string; robux?: number }, counts: Record<string, number>, taken = 0) =>
+  Math.min(MAX_QTY, Math.max(0, Math.floor(((counts[stockKey(p)] ?? Infinity) - taken) / (p.robux ?? 1))));
+
 export type OrderInput = { name: string; contact: string; email: string; accounts: Record<string, string>; qtys: Record<string, number> };
 
 const text = (v: unknown) => {
@@ -27,7 +33,7 @@ export function buildOrder(input: OrderInput) {
     const account = text(input.accounts?.[game.slug]);
     if (!account) return null;
     accounts[game.idLabel ?? game.name] = account;
-    items.push({ id, name: l.name, section: l.trail.slice(-2).map((n) => n.name).join(', '), qty, price: l.price });
+    items.push({ id, name: l.name, section: l.trail.slice(-2).map((n) => n.name).join(', '), qty, price: l.price, ...(l.robux && { robux: l.robux }) });
   }
   return { name, contact, email, accounts, items, total: items.reduce((sum, i) => sum + i.price * i.qty, 0) };
 }

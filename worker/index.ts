@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { buildOrder, MAX_QTY } from '../src/lib/build-order.ts';
+import { buildOrder, canSell, MAX_QTY, stockKey } from '../src/lib/build-order.ts';
 import { rs } from '../src/data/shop-data.ts';
 import { sendOrderEmails, type EmailEnv } from './order-emails.ts';
 
@@ -27,8 +27,7 @@ export default {
           console.error('Reading stock failed', error);
           return Response.json({}, { status: 503 });
         }
-        // Visitors need to know what they can buy, not how much the shop holds.
-        stockRead = { at: Date.now(), body: Object.fromEntries(data.map((s) => [s.product_id, Math.min(MAX_QTY, Math.max(0, s.qty))])) };
+        stockRead = { at: Date.now(), body: Object.fromEntries(data.map((s) => [s.product_id, Math.max(0, s.product_id === 'robux' ? s.qty : Math.min(MAX_QTY, s.qty))])) };
       }
       return Response.json(stockRead.body, { headers: { 'Cache-Control': 'no-store' } });
     }
@@ -54,13 +53,16 @@ export default {
     if (!env.SUPABASE_SECRET_KEY) console.error('SUPABASE_SECRET_KEY is not set');
     else {
       const db = connect(env.SUPABASE_SECRET_KEY);
-      const { data: gone, error: goneError } = await db.from('stock').select('product_id').lte('qty', 0).in('product_id', order.items.map((i) => i.id));
+      const keys = order.items.map(stockKey);
+      const { data: before, error: goneError } = await db.from('stock').select('product_id, qty').not('qty', 'is', null).in('product_id', keys);
       if (goneError) {
         console.error('Checking stock failed', goneError);
         return Response.json({ error: 'We could not save your order. Try again in a minute.' }, { status: 503 });
       }
+      const counts = Object.fromEntries(before.map((s) => [s.product_id, s.qty]));
+      const gone = order.items.filter((i) => canSell(i, counts) === 0);
       if (gone.length) {
-        const names = order.items.filter((i) => gone.some((g) => g.product_id === i.id)).map((i) => i.name).join(', ');
+        const names = gone.map((i) => i.name).join(', ');
         console.warn({ event: 'order_refused', reason: 'out of stock' });
         // They may have paid already, so the shop needs to know who to refund.
         const { error } = await db.from('activity').insert({ actor: 'Shop', summary: `Order refused, out of stock: ${names}. ${order.name}, ${order.contact}, ${order.email}, ${rs(order.total)}. They may have paid: check eSewa.` });
@@ -73,9 +75,9 @@ export default {
         // The order is saved, so the customer does not wait for the emails or the log.
         ctx.waitUntil((async () => {
           // Saving the order took the stock. Below zero means someone else got the last one first.
-          const { data: counts, error: stockError } = await db.from('stock').select('product_id').lt('qty', 0).in('product_id', order.items.map((i) => i.id));
+          const { data: under, error: stockError } = await db.from('stock').select('product_id').lt('qty', 0).in('product_id', keys);
           if (stockError) console.error('Checking stock failed', stockError);
-          const short = order.items.filter((i) => counts?.some((c) => c.product_id === i.id)).map((i) => `${i.name} (${i.section})`);
+          const short = order.items.filter((i) => under?.some((s) => s.product_id === stockKey(i))).map((i) => `${i.name} (${i.section})`);
           const emails = await sendOrderEmails(env, data.id, order, screenshot, short);
           if (short.length) emails.unshift(`Order #${data.id}: NOT ENOUGH STOCK for ${short.join('; ')}`);
           const { error } = await db.from('activity').insert([`Order #${data.id}: placed, ${rs(data.total)}`, ...emails].map((summary) => ({ actor: 'Shop', order_id: data.id, summary })));

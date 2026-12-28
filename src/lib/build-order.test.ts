@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { listings } from '../data/shop-data.ts';
-import { buildOrder } from './build-order.ts';
+import { buildOrder, canSell } from './build-order.ts';
 
 const item = listings.find((l) => l.price)!;
 const unpriced = listings.find((l) => !l.price)!;
@@ -16,4 +16,12 @@ test('bad orders are refused', () => {
   assert.equal(order({ [item.id]: 1 }, { contact: ' ' }), null);
   assert.equal(order({ [item.id]: 1 }, { accounts: {} }), null);
   for (const email of ['', 'a', 'a@b', 'a@b.np, c@d.np', 'A <a@b.np>']) assert.equal(order({ [item.id]: 1 }, { email }), null);
+});
+test('Robux packs sell from one total', () => {
+  const pack = { id: 'p', robux: 55 };
+  assert.deepEqual([54, 55, 164, 0, -5].map((robux) => canSell(pack, { robux })), [0, 1, 2, 0, 0]);
+  assert.equal(canSell(pack, { robux: 200 }, 110), 1, 'after other packs in the cart');
+  assert.deepEqual([canSell(pack, {}), canSell({ id: 'x' }, { x: 3 }), canSell({ id: 'x' }, { robux: 0 })], [99, 3, 99]);
+  const l = listings.find((p) => p.robux)!;
+  assert.equal(order({ [l.id]: 1 })!.items[0].robux, l.robux);
 });
