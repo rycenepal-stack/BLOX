@@ -17,7 +17,7 @@ const more = listingsUnder(item.trail).filter((l) => l.group === item.group && l
     <div class="item-info">
       <h1>{item.name}</h1>
       <p class="item-price">{item.price ? rs(item.price) : 'Price coming soon'}</p>
-      {item.soldOut ? <p class="note">Out of stock right now.</p> : item.price ? <BuyBox client:load id={item.id} name={item.name} /> : null}
+      {item.price && <BuyBox client:load id={item.id} name={item.name} />}
       <dl>
         <dt>Type</dt><dd>{item.group ? `${item.group}, ` : ''}{category.name}</dd>
         <dt>For</dt><dd>{(item.trail.at(-2) ?? category).name}</dd>

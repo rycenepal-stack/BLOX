@@ -7,3 +7,4 @@
 .order-name small { display: block; font-size: 15px; }
 .order-lines strong { min-width: 90px; margin-left: auto; text-align: right; font-weight: 500; }
 .order-total { width: 100%; display: flex; justify-content: space-between; font-size: 26px; }
+.order-name .short { font-weight: 500; }

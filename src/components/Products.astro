@@ -7,17 +7,16 @@ import { rs, type Listing } from '../data/shop-data.ts';
 // Items with their own picture show as a grid, the rest as rows.
 interface Props { items: Listing[] }
 const { items } = Astro.props;
-const status = (l: Listing) => (l.soldOut ? 'Out of stock' : l.price ? null : 'Price coming soon');
 ---
 {items[0].art ? (
   <ul class="product-grid">
     {items.map((l) => (
-      <li data-off={status(l) ? '' : undefined}>
+      <li data-off={l.price ? undefined : ''}>
         <a href={l.href}>
           <span class="product-art"><Art name={l.art!} /></span>
           <span class="product-name">{l.name}</span>
           <span class="price">{l.price && rs(l.price)}</span>
-          {status(l) && <span class="muted">{status(l)}</span>}
+          {l.price ? <span class="muted" data-stock={l.id} hidden>Out of stock</span> : <span class="muted">Price coming soon</span>}
         </a>
       </li>
     ))}
@@ -27,8 +26,8 @@ const status = (l: Listing) => (l.soldOut ? 'Out of stock' : l.price ? null : 'P
     {items.map((l) => (
       <li>
         <a href={l.href}>{l.name}</a>
-        <span class={l.price ? 'price' : 'muted'}>{l.price ? rs(l.price) : status(l)}</span>
-        {!status(l) && <AddButton client:load id={l.id} name={l.name} />}
+        <span class={l.price ? 'price' : 'muted'}>{l.price ? rs(l.price) : 'Price coming soon'}</span>
+        {l.price && <AddButton client:load id={l.id} name={l.name} />}
       </li>
     ))}
   </ul>

@@ -39,5 +39,23 @@ const root = Astro.url.pathname.split('/')[1].replace('.html', '');
     </footer>
     {/* Cloudflare Web Analytics: visit counts, no cookies. The token is public. A new domain needs its own. */}
     {import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e0332dffe0f6464ebe5ef16848af1126"}'></script>}
+  <script>
+      import { rs } from '../data/shop-data.ts';
+      import { left, subscribeStock } from '../lib/stock.ts';
+
+      // Pages are built ahead of time, so what is out of stock is marked once the page is open.
+      const cards = document.querySelectorAll<HTMLElement>('[data-prices]');
+      const notes = document.querySelectorAll<HTMLElement>('[data-stock]');
+      if (cards.length + notes.length) subscribeStock(() => {
+        for (const note of notes) {
+          note.hidden = left(note.dataset.stock!) > 0;
+          note.closest('li')!.toggleAttribute('data-off', !note.hidden);
+        }
+        for (const card of cards) {
+          const prices = (JSON.parse(card.dataset.prices!) as [string, number][]).filter(([id]) => left(id) > 0).map(([, price]) => price);
+          card.textContent = prices.length ? `From ${rs(Math.min(...prices))}` : 'Out of stock';
+        }
+      });
+    </script>
   </body>
 </html>

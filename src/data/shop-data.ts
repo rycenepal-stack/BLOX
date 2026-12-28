@@ -1,7 +1,7 @@
 // Selling prices in NPR. Never put cost prices in this repo: it is public.
 // Every node and product below gets its own page; the URL is the slugs joined together.
-// A product without a price shows "Price coming soon" and cannot be ordered.
-export type Product = { id: string; slug: string; name: string; art?: string; group?: string; price?: number; soldOut?: boolean };
+// A product without a price shows "Price coming soon" and cannot be ordered. Stock is set in the admin, by product id.
+export type Product = { id: string; slug: string; name: string; art?: string; group?: string; price?: number };
 export type Node = {
   slug: string;
   name: string;
@@ -130,9 +130,9 @@ export const catalog: Node[] = [
               { id: "physical-control", slug: "control", name: "Control", art: "fruit-control", price: 330 },
               { id: "physical-tiger", slug: "tiger", name: "Tiger", art: "fruit-tiger", price: 330 },
               { id: "physical-gas", slug: "gas", name: "Gas", art: "fruit-gas", price: 300 },
-              { id: "physical-2x-mochi", slug: "2x-mochi", name: "2x Mochi", art: "fruit-dough", price: 270, soldOut: true },
-              { id: "physical-2x-lightning", slug: "2x-lightning", name: "2x Lightning", art: "fruit-lightning", price: 250, soldOut: true },
-              { id: "physical-2x-portal", slug: "2x-portal", name: "2x Portal", art: "fruit-portal", price: 250, soldOut: true },
+              { id: "physical-2x-mochi", slug: "2x-mochi", name: "2x Mochi", art: "fruit-dough", price: 270 },
+              { id: "physical-2x-lightning", slug: "2x-lightning", name: "2x Lightning", art: "fruit-lightning", price: 250 },
+              { id: "physical-2x-portal", slug: "2x-portal", name: "2x Portal", art: "fruit-portal", price: 250 },
             ],
           },
           {

@@ -10,7 +10,7 @@ const text = (v: unknown) => {
 };
 
 // The input comes from the browser, so only ids and quantities are trusted, and prices come from shop-data.
-// Returns null when anything is missing, sold out or out of range.
+// Returns null when anything is missing or out of range.
 export function buildOrder(input: OrderInput) {
   const name = text(input?.name);
   const contact = text(input?.contact);
@@ -22,7 +22,7 @@ export function buildOrder(input: OrderInput) {
   const accounts: Record<string, string> = {};
   for (const [id, qty] of entries) {
     const l = listings.find((p) => p.id === id);
-    if (!l?.price || l.soldOut || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return null;
+    if (!l?.price || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return null;
     const game = l.trail[0];
     const account = text(input.accounts?.[game.slug]);
     if (!account) return null;

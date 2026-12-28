@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { listings } from '../data/shop-data.ts';
-import { MAX_QTY } from './build-order.ts';
+import { left, useStock } from './stock.ts';
 
 // Only id -> qty is stored, so names and prices always come from shop-data.
 // Every page is separate, so the cart lives in localStorage and all components share this store.
@@ -50,17 +50,19 @@ function subscribe(listener: () => void) {
   };
 }
 
-export const setQty = (id: string, qty: number) => write({ ...read(), [id]: Math.min(MAX_QTY, Math.max(0, qty)) });
+export const setQty = (id: string, qty: number) => write({ ...read(), [id]: Math.min(left(id), Math.max(0, qty)) });
 export const addItem = (id: string, qty = 1) => setQty(id, (read()[id] ?? 0) + qty);
 export const clearCart = () => write({});
 
 export function useCart() {
   const saved = useSyncExternalStore(subscribe, read, () => empty);
+  const stock = useStock();
   const items = listings.flatMap((p) =>
-    p.price && !p.soldOut && saved[p.id] > 0 ? [{ ...p, price: p.price, qty: saved[p.id] }] : []
+    p.price && saved[p.id] > 0 ? [{ ...p, price: p.price, qty: saved[p.id], left: Math.max(0, left(p.id, stock)) }] : []
   );
   return {
     items,
+    short: items.some((l) => l.qty > l.left),
     totalCount: items.reduce((sum, l) => sum + l.qty, 0),
     subtotal: items.reduce((sum, l) => sum + l.price * l.qty, 0),
   };

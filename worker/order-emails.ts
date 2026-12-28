@@ -6,7 +6,7 @@ export type EmailEnv = { RESEND_API_KEY?: string; EMAIL_FROM?: string; ORDER_ALE
 
 // One email to the customer, one to the shop. A failed email never affects the saved order.
 // Returns one line per email for the activity log.
-export async function sendOrderEmails(env: EmailEnv, id: number, order: Order, screenshot: string): Promise<string[]> {
+export async function sendOrderEmails(env: EmailEnv, id: number, order: Order, screenshot: string, short: string[]): Promise<string[]> {
   if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
     console.error('Order emails are off: RESEND_API_KEY or EMAIL_FROM is not set');
     return [`Order #${id}: no emails sent, they are not set up`];
@@ -38,7 +38,7 @@ export async function sendOrderEmails(env: EmailEnv, id: number, order: Order, s
   const mails = [send('customer', order.email, `Akuno order #${id} received`,
     `We got your order #${id}.\n\n${lines}\n\nWe check your payment screenshot, then do your top-up and message you. We never ask for your password.\n\nAkuno`)];
   if (env.ORDER_ALERT_EMAIL) mails.push(send('shop', env.ORDER_ALERT_EMAIL, `New order #${id}: ${rs(order.total)}`,
-    [`Name: ${order.name}`, `Contact: ${order.contact}`, `Email: ${order.email}`, ...accounts, '', lines, '', 'The payment screenshot is attached. Check it against eSewa before the top-up.'].join('\n'),
+    [...(short.length ? [`NOT ENOUGH STOCK: ${short.join('; ')}. Restock or refund this customer.`, ''] : []), `Name: ${order.name}`, `Contact: ${order.contact}`, `Email: ${order.email}`, ...accounts, '', lines, '', 'The payment screenshot is attached. Check it against eSewa before the top-up.'].join('\n'),
     { reply_to: order.email, attachments: [{ filename: `payment-${id}.jpg`, content: screenshot }] }));
   else console.error('ORDER_ALERT_EMAIL is not set, so the shop gets no order emails');
   return Promise.all(mails);

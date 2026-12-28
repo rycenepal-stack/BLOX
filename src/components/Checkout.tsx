@@ -17,7 +17,7 @@ async function toJpeg(file: File) {
 }
 
 export default function Checkout() {
-  const { items, subtotal } = useCart();
+  const { items, short, subtotal } = useCart();
   const [form, setForm] = useState<Record<string, string>>({});
   const [file, setFile] = useState<File | null>(null);
   const [sending, setSending] = useState(false);
@@ -40,6 +40,17 @@ export default function Checkout() {
       <div className="wrap order">
         <h1>Nothing to check out</h1>
         <a href="/" className="btn">Browse the shop</a>
+      </div>
+    );
+  }
+
+  // Nobody should pay for something we do not have.
+  if (short) {
+    return (
+      <div className="wrap order">
+        <h1>Some items are out of stock</h1>
+        <p>Do not pay yet. Lower or remove the marked items in your cart first.</p>
+        <a href="/cart" className="btn">Back to cart</a>
       </div>
     );
   }

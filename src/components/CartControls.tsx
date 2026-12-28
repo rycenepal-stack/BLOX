@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { MAX_QTY } from '../lib/build-order.ts';
 import { addItem, useCart } from '../lib/cart.ts';
+import { left, useStock } from '../lib/stock.ts';
 
 export function Stepper({ qty, name, onChange }: { qty: number; name: string; onChange: (qty: number) => void }) {
   return (
@@ -14,7 +14,9 @@ export function Stepper({ qty, name, onChange }: { qty: number; name: string; on
 
 export function AddButton({ id, name }: { id: string; name: string }) {
   const { items } = useCart();
+  const stock = useStock();
   const qty = items.find((l) => l.id === id)?.qty;
+  if (left(id, stock) <= 0) return <span className="muted">Out of stock</span>;
   return (
     <button type="button" className="btn btn--quiet btn--small" aria-label={`Add ${name}`} onClick={() => addItem(id)}>
       {qty ? `${qty} in cart` : 'Add'}
@@ -25,9 +27,11 @@ export function AddButton({ id, name }: { id: string; name: string }) {
 export function BuyBox({ id, name }: { id: string; name: string }) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const max = left(id, useStock());
+  if (max <= 0) return <p className="note">Out of stock right now.</p>;
   return (
     <div className="buybox">
-      <Stepper qty={qty} name={name} onChange={(q) => { setQty(Math.min(MAX_QTY, Math.max(1, q))); setAdded(false); }} />
+      <Stepper qty={qty} name={name} onChange={(q) => { setQty(Math.min(max, Math.max(1, q))); setAdded(false); }} />
       <button type="button" className="btn" onClick={() => { addItem(id, qty); setAdded(true); }}>{added ? 'Added to cart' : 'Add to cart'}</button>
       <button type="button" className="btn btn--quiet" onClick={() => { if (!added) addItem(id, qty); setAdded(true); location.assign('/checkout'); }}>Buy now</button>
     </div>
