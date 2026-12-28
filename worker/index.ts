@@ -24,10 +24,13 @@ export default {
       return Response.json({ error: 'Too many orders at once. Wait a minute and try again.' }, { status: 429 });
     }
 
-    const order = buildOrder(await request.json().catch(() => null));
-    if (!order) {
+    const input = await request.json().catch(() => null);
+    const order = buildOrder(input);
+    // The checkout sends a base64 JPEG. It goes only into the shop's email, never into the database or the logs.
+    const screenshot = input?.screenshot;
+    if (!order || typeof screenshot !== 'string' || screenshot.length > 4_000_000 || !/^\/9j\/[A-Za-z0-9+/]+=*$/.test(screenshot)) {
       console.warn({ event: 'order_refused', reason: 'invalid order' });
-      return Response.json({ error: 'Something in your order is missing or no longer available. Check your cart and details.' }, { status: 400 });
+      return Response.json({ error: 'Something in your order is missing or no longer available. Check your cart, details and payment screenshot.' }, { status: 400 });
     }
 
     if (!env.SUPABASE_SECRET_KEY) console.error('SUPABASE_SECRET_KEY is not set');
@@ -38,7 +41,7 @@ export default {
         console.log({ event: 'order_placed', order: data.id, total: data.total, items: order.items.length });
         // The order is saved, so the customer does not wait for the emails or the log.
         ctx.waitUntil((async () => {
-          const emails = await sendOrderEmails(env, data.id, order);
+          const emails = await sendOrderEmails(env, data.id, order, screenshot);
           const { error } = await db.from('activity').insert([`Order #${data.id}: placed, ${rs(data.total)}`, ...emails].map((summary) => ({ actor: 'Shop', order_id: data.id, summary })));
           if (error) console.error('Writing the activity log failed', error);
         })());

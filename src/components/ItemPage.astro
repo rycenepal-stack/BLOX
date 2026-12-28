@@ -22,7 +22,7 @@ const more = listingsUnder(item.trail).filter((l) => l.group === item.group && l
         <dt>Type</dt><dd>{item.group ? `${item.group}, ` : ''}{category.name}</dd>
         <dt>For</dt><dd>{(item.trail.at(-2) ?? category).name}</dd>
         <dt>We need</dt><dd>Your {item.trail[0].idLabel}</dd>
-        <dt>Payment</dt><dd>eSewa, after we confirm stock</dd>
+        <dt>Payment</dt><dd>eSewa, at checkout</dd>
       </dl>
     </div>
   </div>

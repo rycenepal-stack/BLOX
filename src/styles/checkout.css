@@ -2,3 +2,8 @@
 .checkout label { width: 100%; display: grid; gap: 8px; font-weight: 500; }
 .checkout input { min-height: 54px; padding: 0 20px; border: 2px solid var(--muted); border-radius: 27px; background: none; font-weight: 400; }
 .checkout input:focus { border-color: var(--text); }
+.checkout input[type='file'] { width: 100%; padding: 8px 10px; }
+.checkout ::file-selector-button { min-height: 34px; margin-right: 14px; padding: 0 16px; border: 0; border-radius: 17px; background: var(--text); color: var(--bg); font: inherit; cursor: pointer; }
+.pay { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; }
+.pay img { width: 240px; height: auto; border-radius: 24px; }
+.pay div { flex: 1 1 260px; display: grid; gap: 12px; }
