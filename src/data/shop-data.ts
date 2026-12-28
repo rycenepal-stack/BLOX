@@ -43,8 +43,8 @@ export const catalog: Node[] = [
           { id: "robux-web-1-388", slug: "1388-robux", name: "1,388 Robux", price: 2748 },
           { id: "robux-web-1-666", slug: "1666-robux", name: "1,666 Robux", price: 3299 },
           { id: "robux-web-2-000", slug: "2000-robux", name: "2,000 Robux", price: 3960 },
-          { id: "robux-web-3-625", slug: "3625-robux", name: "3,625 Robux", price: 6302 },
-          { id: "robux-web-5-250", slug: "5250-robux", name: "5,250 Robux", price: 9002 },
+          { id: "robux-web-3-625", slug: "3625-robux", name: "3,625 Robux", price: 7178 },
+          { id: "robux-web-5-250", slug: "5250-robux", name: "5,250 Robux", price: 10395 },
         ],
       },
       {
